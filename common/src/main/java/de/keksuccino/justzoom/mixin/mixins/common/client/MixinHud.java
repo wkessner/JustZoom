@@ -5,7 +5,6 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import de.keksuccino.justzoom.ZoomHandler;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.Hud;
@@ -34,7 +33,7 @@ public abstract class MixinHud {
      * @reason Reusing the HUD's own visibility gates works for both Fabric's direct renderer and NeoForge's layered renderer. The spyglass overlay is extracted separately because it has its own visibility setting, while the real hidden state and render flag must be restored so this setting does not also hide hands like vanilla's HUD toggle.
      */
     @WrapMethod(method = "extractRenderState")
-    private void wrap_extractRenderState_JustZoom(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, Operation<Void> original) {
+    private void wrap_extractRenderState_JustZoom(GuiGraphicsExtractor graphics, Operation<Void> original) {
         boolean originallyHidden = this.isHidden;
         boolean hiddenByZoom = ZoomHandler.shouldHideHudWhileZooming();
         this.showSpyglassOverlay_JustZoom = ZoomHandler.shouldShowSpyglassOverlay() && this.minecraft.options.getCameraType().isFirstPerson();
@@ -42,13 +41,13 @@ public abstract class MixinHud {
         if (ZoomHandler.shouldExtractSpyglassOverlaySeparately(originallyHidden, hiddenByZoom, this.showSpyglassOverlay_JustZoom)) {
             if (!this.useJustZoomSpyglassOverlayAnimation_JustZoom) {
                 // The hidden-HUD path bypasses vanilla's camera-overlay layer, so advance its own field with vanilla's exact formula before drawing separately.
-                this.scopeScale = Mth.lerp(0.5F * deltaTracker.getGameTimeDeltaTicks(), this.scopeScale, 1.125F);
+                this.scopeScale = Mth.lerp(0.5F * graphics.deltaTracker().getGameTimeDeltaTicks(), this.scopeScale, 1.125F);
             }
             this.extractSpyglassOverlay(graphics, ZoomHandler.getSpyglassOverlayScale(this.useJustZoomSpyglassOverlayAnimation_JustZoom, this.scopeScale));
         }
         this.isHidden = originallyHidden || hiddenByZoom;
         try {
-            original.call(graphics, deltaTracker);
+            original.call(graphics);
         } finally {
             this.isHidden = originallyHidden;
             this.minecraft.gameRenderer.gameRenderState().guiRenderState.isHudHidden = originallyHidden;
