@@ -18,7 +18,7 @@ dependencies {
     annotationProcessor "org.ow2.asm:asm-util:${asm_version}"
     compileOnly(annotationProcessor("io.github.llamalad7:mixinextras-common:${mixin_extras_version}"))
     compileOnly "net.fabricmc:sponge-mixin:${mixin_version}"
-    compileOnly "maven.modrinth:konkrete:${konkrete_version}-${minecraft_version}-fabric"
+    compileOnly "maven.modrinth:konkrete:${konkrete_version}-${konkrete_minecraft_version}-fabric"
 }
 
 publishing {

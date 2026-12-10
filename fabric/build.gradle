@@ -26,7 +26,7 @@ dependencies {
     implementation "com.google.code.findbugs:jsr305:3.0.2"
     compileOnly project(":common")
     include(implementation(annotationProcessor("io.github.llamalad7:mixinextras-fabric:${mixin_extras_version}")))
-    implementation "maven.modrinth:konkrete:${konkrete_version}-${minecraft_version}-fabric"
+    implementation "maven.modrinth:konkrete:${konkrete_version}-${konkrete_minecraft_version}-fabric"
     implementation "maven.modrinth:modmenu:${modmenu_version}"
     testImplementation "org.junit.jupiter:junit-jupiter:5.10.2"
     testRuntimeOnly "org.junit.platform:junit-platform-launcher:1.10.2"

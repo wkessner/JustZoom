@@ -148,6 +148,7 @@ subprojects {
                 "fabric_loom_version": fabric_loom_version,
                 "modmenu_version": modmenu_version,
                 "konkrete_version": konkrete_version,
+                "konkrete_minecraft_version": konkrete_minecraft_version,
                 "neogradle_version": neogradle_version
         ]
         filesMatching(['pack.mcmeta', 'fabric.mod.json', 'META-INF/mods.toml', 'META-INF/neoforge.mods.toml', '*.mixins.json']) {

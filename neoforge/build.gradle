@@ -53,7 +53,7 @@ dependencies {
 //    implementation(jarJar("com.github.DhyanB:Open-Imaging:317b2cb6e5")) {
 //        jarJar.ranged(it, "[317b2cb6e5,)")
 //    }
-    implementation "maven.modrinth:konkrete:${konkrete_version}-${minecraft_version}-neoforge"
+    implementation "maven.modrinth:konkrete:${konkrete_version}-${konkrete_minecraft_version}-neoforge"
     compileOnly project(":common")
 }
 
